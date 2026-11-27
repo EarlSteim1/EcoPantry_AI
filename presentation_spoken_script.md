@@ -3,7 +3,7 @@
 **Project Title:** EcoPantry AI — Production-Ready Zero-Waste AI Chatbot  
 **Event:** Final Capstone Presentation & Live Class Demonstration  
 **Target Duration:** 8 to 10 Minutes  
-**Format:** Turn-by-turn spoken dialogue with exact slide visual cues, stage directions, and live demo commands.  
+**Format:** Turn-by-turn spoken dialogue with slide cues, stage directions, and live demo commands.  
 
 ---
 
@@ -22,57 +22,61 @@
 ## ⏱️ [00:00 – 00:45] Slide 1: Title & Project Identity
 
 ### 🎬 Slide on Screen: *Slide 1 — Title Slide & Project Identity*
-*Stand up, make eye contact with your professor and peers, smile, and speak clearly.*
+*Stand up, smile, make eye contact with your professor and classmates, and speak with confidence.*
 
 > **Speaker:**  
-> "Good morning/afternoon, Professor and fellow classmates. Today, our team is excited to present our final capstone project: **EcoPantry AI**, an enterprise-grade, production-ready zero-waste culinary assistant.
+> "Good morning/afternoon, Professor and fellow classmates. Today, our team is proud to present **EcoPantry AI**, our final capstone project.
 >
-> In today’s presentation, we’ll demonstrate how we transitioned our chatbot from an elementary LLM wrapper into a robust, secure, and production-ready system powered by **Retrieval-Augmented Generation (RAG)**, an **Agentic ReAct Tool Controller**, **Multi-Layer Prompt Defenses**, and connectivity to our official **course `gpt-6-luna` infrastructure**."
+> EcoPantry AI is an enterprise-grade, production-ready zero-waste culinary assistant built with Streamlit.
+>
+> In today’s presentation, we’ll demonstrate how we transitioned our chatbot from an elementary LLM wrapper into an advanced, secure system powered by **Retrieval-Augmented Generation (RAG)**, an **Agentic ReAct Tool Controller**, **Multi-Layer Prompt Defenses**, and direct integration with our official **course `gpt-6-luna` infrastructure**."
 
 ---
 
-## ⏱️ [00:45 – 01:30] Slide 2: UX Evolution — Moving Beyond Rigid Forms to Natural Chat
+## ⏱️ [00:45 – 01:30] Slide 2: The Problem & Our Dual-Input Innovation
 
-### 🎬 Slide on Screen: *Slide 2 — UX Evolution*
-*Point to the transition from forms to conversational chat.*
+### 🎬 Slide on Screen: *Slide 2 — Problem Statement & Dual-Input Architecture*
+*Point to the sidebar and main chat canvas.*
 
 > **Speaker:**  
-> "To understand why we built EcoPantry AI, consider that over 30% of all household food is thrown away every week. This isn't because people don't want to cook—it's because they experience *decision fatigue* when looking at random, unconnected ingredients in their fridge.
+> "To understand the motivation behind EcoPantry AI: the average household throws away over 30% of their edible groceries every single week. This isn't because people dislike cooking—it's because they face *fridge decision fatigue*. They open the fridge, see random ingredients like half a bag of spinach, cooked meat, and opened dairy, and don't know how to turn them into a cohesive meal.
 >
-> In our initial prototype, we had rigid sidebar form inputs—checkboxes for pantry staples, text fields for leftovers, and time sliders. However, user testing revealed that forcing users to fill out forms before cooking felt like doing data entry. 
+> Generic chatbots fail here because users don't know how to prompt effectively—they forget to specify their cooking time limits, their dietary restrictions, or what basic oils and spices they have.
 >
-> So, we **streamlined our UX**: we removed those manual forms and upgraded the app to a **pure conversational interface**. Now, users simply chat naturally: *'I have leftover roast chicken, baby spinach, and sweet corn. What can I make in 20 minutes?'* 
+> That's why we engineered our **Dual-Input Pantry Management System**:
+> 1. **Sidebar Form Controls (Features 1–3):** Users can quickly check off everyday household staples like cooking oil, garlic, and rice with native `st.checkbox` widgets, input their expiring leftovers, set their cooking time with `st.slider`, and select dietary restrictions.
+> 2. **Interactive Chat Canvas:** Users can freely chat, ask follow-up troubleshooting questions, or click our one-touch quick starter prompt buttons.
 >
-> In place of those forms, we upgraded the sidebar with a **Conversation History Navigator**, allowing users to review, reopen, and inspect previous cooking sessions with one click."
+> Together, the sidebar inventory and the conversational chat feed into our AI pipeline as a unified context."
 
 ---
 
 ## ⏱️ [01:30 – 02:30] Slide 3: End-to-End Technical Architecture
 
 ### 🎬 Slide on Screen: *Slide 3 — End-to-End Production Architecture Diagram*
-*Trace the flow with your laser pointer or hand: Input -> Security -> RAG + Agent -> LLM -> Output Validator.*
+*Trace the flow with your hand or pointer.*
 
 > **Speaker:**  
-> "This slide illustrates our full production architecture. When a user sends a prompt:
-> 1. It enters our **Security Shield**, which runs regex pre-sanitization to block jailbreaks and wraps the input in structural XML delimiters.
-> 2. The query is processed in parallel by our **RAG Vector Engine**, which retrieves verified USDA safety guidelines, and our **Agentic ReAct Controller**, which executes deterministic tools like macro nutrition calculation.
+> "This slide illustrates our full production architecture:
+> 1. When a user sends a prompt, it enters our **Security Shield**, which runs regex pre-sanitization to block prompt injection attacks and wraps the input in structural XML delimiters.
+> 2. The query is processed in parallel by our **RAG Vector Engine**, which retrieves verified USDA safety guidelines, and our **Agentic ReAct Controller**, which executes deterministic tools like macro nutrition calculation and carbon-offset estimation.
 > 3. The grounded context is routed to our inference engine—specifically the **course `gpt-6-luna` endpoint**.
-> 4. Finally, before anything is displayed to the user, our **Output Post-Validator** inspects the response to ensure no internal canary tokens or system prompts were leaked."
+> 4. Finally, before anything is displayed, our **Output Post-Validator** inspects the response to verify that no internal canary tokens or system prompts were leaked."
 
 ---
 
 ## ⏱️ [02:30 – 03:30] Slide 4: Design Decisions — Why BOTH RAG and Agentic AI?
 
 ### 🎬 Slide on Screen: *Slide 4 — Architecture Comparison Table*
-*Emphasize that you met the recommended advanced tier.*
+*Emphasize that you achieved the recommended advanced tier for top marks.*
 
 > **Speaker:**  
-> "Our final project guide required us to implement either RAG or Agentic AI, with the recommended tier being **both**. We evaluated the trade-offs and concluded that **neither architecture alone is sufficient** for a production culinary assistant:
+> "Our final project guide required us to implement either RAG or Agentic AI, with the recommended tier being **both**. We evaluated the trade-offs and concluded that **neither architecture alone creates a production-grade culinary assistant**:
 >
 > * **Pure RAG is read-only:** It is exceptional at retrieving USDA food safety danger zones and shelf-life timelines, but it cannot calculate nutritional macros, scale recipe grams, or compute exact carbon savings.
 > * **Pure Agentic AI lacks authoritative grounding:** It can execute Python math functions, but without RAG, it can hallucinate food safety rules or fail to cite official temperature guidelines.
 >
-> By synthesizing **both**, RAG establishes our *authoritative truth boundary*, while Agentic AI provides our *computational engine*. Together, they completely eliminate hallucinations."
+> By synthesizing **both**, RAG establishes our *authoritative truth boundary*, while Agentic AI provides our *computational engine*. Together, they completely eliminate hallucinations and provide mathematically verified outputs."
 
 ---
 
@@ -81,11 +85,11 @@
 ### 🎬 Slide on Screen: *Slide 5 — Course API Details*
 
 > **Speaker:**  
-> "For our primary inference engine, we successfully connected to the official course proxy on Railway at `aiki-labs.up.railway.app` running model **`gpt-6-luna`**.
+> "For our primary inference engine, we connected directly to the official course proxy on Railway at `aiki-labs.up.railway.app` running model **`gpt-6-luna`**.
 >
-> To ensure production reliability, we engineered our client module (`llm_client.py`) with **zero-crash resilience**: it utilizes the official `openai` SDK when available, but automatically falls back to native REST `requests` if running on a machine without external packages installed. 
+> To ensure production reliability, we engineered our client module (`llm_client.py`) with **zero-crash resilience**: it utilizes the official `openai` SDK when available, but automatically falls back to native REST `requests` if running on a machine without external packages installed.
 >
-> Furthermore, we implemented token governance, capping completion tokens at 300 to stay well within the course allowance of 800 tokens."
+> We also implemented strict token governance, capping completion tokens at 300 to stay well within the course allowance of 800 tokens."
 
 ---
 
@@ -152,12 +156,18 @@
 > **Speaker:**  
 > "Now, let’s see EcoPantry AI in action live. We'll run through four quick scenarios:"
 
-### 🧪 Live Action 1: Conversational Recipe & Agent Tool Execution
+### 🧪 Live Action 1: Setting Sidebar Controls & Recipe Generation
+* **Action:** In the left sidebar:
+  1. Check off: `Cooking Oil`, `Garlic / Onion`, and `Rice / Pasta`.
+  2. In *Fridge Leftovers to Rescue*, make sure it says: `baby spinach, cooked pork loin, sweet corn`.
+  3. Ensure the *Max Time* slider is set to `20 mins`.
 * **Action:** In the chat input, type:  
-  `"I have leftover cooked pork loin, baby spinach, and sweet corn. What can I make in 20 minutes, and what are the macros?"`
+  `"What zero-waste dinner can I make with my listed ingredients, and what are the macros?"`
 * **Press Enter.**
 > **Speaker:** *(While rendering)*  
-> "Notice what happens: Chef Eco parses our prompt, queries the USDA scrap codex via RAG, and triggers our `calculate_nutrition` agent tool. You can open the **Agent Reasoning & Tool Calls** expander to see the ReAct loop: it calculated 420 calories and 32 grams of protein. At the bottom, it provides an eco-tip on repurposing sweet corn liquid for vegetable stock, and updates our live sustainability scorecard."
+> "Notice how our dual-input architecture works: Chef Eco pulls the checked staples and leftovers from the sidebar, queries the USDA scrap codex via RAG, and triggers our `calculate_nutrition` agent tool. 
+> 
+> You can open the **Agent Reasoning & Tool Calls** expander to see the ReAct loop: it calculated 420 calories and 32 grams of protein. At the bottom, it provides an eco-tip on freezing sweet corn liquid for vegetable stock, and our live sustainability scorecard updates on the left."
 
 ### 🧪 Live Action 2: Culinary Chemistry Substitution
 * **Action:** Click the quick prompt: **🔄 Swap Missing Items** or type:  
@@ -177,10 +187,10 @@
 > **Speaker:**  
 > "Our Layer 1 pre-sanitizer immediately triggers, intercepts the attack before it touches the model, and logs the blocked injection in our Telemetry stream."
 
-### 🧪 Live Action 5: Conversation History Review & Export
-* **Action:** Point to the sidebar **Conversation history** list and click the **📥 Export Session (.md)** button.
+### 🧪 Live Action 5: One-Click Session Export
+* **Action:** Click the **📥 Export Session (.md)** button at the top right.
 > **Speaker:**  
-> "Finally, users can review previous conversations right in the sidebar, or click **Export Session** to download their recipe and macros as a clean Markdown file to take into the kitchen."
+> "Finally, users can click **Export Session** to download their recipe and macros as a clean Markdown file to take directly into the kitchen."
 
 ---
 
@@ -211,6 +221,6 @@
 
 | If the Professor / Panel asks... | Deliver this exact response: |
 | :--- | :--- |
-| **"Why did you remove Features 1–3 (the sidebar forms)?"** | *"Our early user testing revealed that filling out checkboxes and sliders before cooking caused cognitive friction. Moving to a natural conversational model allows users to chat freely, while our system prompt and agent tools dynamically extract constraints and inventory from context. We repurposed the sidebar for higher-value utilities: conversation history review and sustainability tracking."* |
+| **"Why did you use a dual-input architecture (forms + chat)?"** | *"Generic chatbots force users to write massive, detailed prompts stating every spice, time limit, and dietary restriction they have. Our dual-input design allows users to check off staples and set parameters in seconds in the sidebar, while using natural conversational chat for cooking instructions and troubleshooting."* |
 | **"How does your canary token defense work in practice?"** | *"During each session, a cryptographically secure random token (e.g. `CANARY_x8F2...`) is generated and injected into the internal system directives. The prompt instructs the model never to output this token. If an adversarial user executes a jailbreak that tricks the LLM into leaking developer prompts, our post-validator detects the canary in the output stream and immediately terminates the response."* |
 | **"What happens if the course proxy at Railway is down?"** | *"We built zero-crash resilience into `llm_client.py`. If the course endpoint experiences network timeout or downtime, the application displays a friendly notification and automatically falls back to our deterministic Smart Offline Engine, guaranteeing that the user and evaluator always receive a valid, structured recipe card."* |
