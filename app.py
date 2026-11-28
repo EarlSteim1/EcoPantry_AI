@@ -129,8 +129,10 @@ with st.sidebar:
         help="Connects to the official course proxy (https://aiki-labs.up.railway.app/api/v1) with gpt-6-luna."
     )
     api_key_input = ""
+    course_key_input = ""
     if engine_choice == "Course API (gpt-6-luna @ aiki-labs)":
         st.caption(f"Connected to course endpoint (`{COURSE_BASE_URL}`) using model `{COURSE_MODEL}`.")
+        course_key_input = st.text_input("New Course API Key (optional):", value="", type="password", placeholder="Paste renewed key here if expired...")
     elif engine_choice == "Google Gemini API":
         api_key_input = st.text_input("Gemini API Key:", type="password", placeholder="AIzaSy...")
     elif engine_choice == "OpenAI API":
@@ -331,7 +333,8 @@ with tab_chat:
                                 final_response = call_course_llm(
                                     st.session_state.messages,
                                     system_prompt=framed_system,
-                                    max_tokens=300
+                                    max_tokens=300,
+                                    api_key=course_key_input
                                 )
                                 llm_success = True
                             except Exception as e:

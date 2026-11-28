@@ -12,22 +12,25 @@ COURSE_API_KEY = "sk-cal-4ab4d3034d58994974f50c4a19ff8ce240a2a4d538af5868"
 COURSE_BASE_URL = "https://aiki-labs.up.railway.app/api/v1"
 COURSE_MODEL = "gpt-6-luna"
 
-def get_openai_client():
+def get_openai_client(api_key: str = None):
     """Attempts to load the OpenAI official client if installed."""
+    key = api_key if (api_key and api_key.strip()) else COURSE_API_KEY
     try:
         from openai import OpenAI
         return OpenAI(
-            api_key=COURSE_API_KEY,
+            api_key=key,
             base_url=COURSE_BASE_URL
         )
     except ImportError:
         return None
 
-def call_course_llm(messages: list, system_prompt: str = None, max_tokens: int = 400) -> str:
+def call_course_llm(messages: list, system_prompt: str = None, max_tokens: int = 400, api_key: str = None) -> str:
     """
     Sends chat completion request to the course endpoint.
     Uses openai SDK if available; otherwise falls back to direct REST API via requests.
     """
+    active_key = api_key if (api_key and api_key.strip()) else COURSE_API_KEY
+
     # Prepare message list with system prompt
     formatted_messages = []
     if system_prompt:
@@ -38,7 +41,7 @@ def call_course_llm(messages: list, system_prompt: str = None, max_tokens: int =
         formatted_messages.append({"role": m["role"], "content": m["content"]})
 
     # Strategy 1: Use official OpenAI SDK if installed
-    client = get_openai_client()
+    client = get_openai_client(active_key)
     if client is not None:
         try:
             response = client.chat.completions.create(
@@ -53,7 +56,7 @@ def call_course_llm(messages: list, system_prompt: str = None, max_tokens: int =
     # Strategy 2: Direct HTTP POST via requests (zero-dependency fallback)
     url = f"{COURSE_BASE_URL.rstrip('/')}/chat/completions"
     headers = {
-        "Authorization": f"Bearer {COURSE_API_KEY}",
+        "Authorization": f"Bearer {active_key}",
         "Content-Type": "application/json"
     }
     payload = {
