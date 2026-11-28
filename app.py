@@ -113,12 +113,6 @@ if "waste_saved_lbs" not in st.session_state:
 # =====================================================================
 with st.sidebar:
     st.markdown('<div class="main-brand">🌱 EcoPantry AI</div>', unsafe_allow_html=True)
-    st.markdown(
-        '<span class="badge-pill badge-rag">RAG Active</span>'
-        '<span class="badge-pill badge-agent">Agentic ReAct</span>'
-        '<span class="badge-pill badge-sec">Prompt Shield</span>',
-        unsafe_allow_html=True
-    )
     st.divider()
 
     # AI Engine Settings
