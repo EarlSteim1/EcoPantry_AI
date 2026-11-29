@@ -8,7 +8,14 @@ from security import PromptDefenseManager
 from rag_engine import RAGEngine
 from agent_engine import EcoAgentController
 from telemetry import telemetry_service, PROMPT_REGISTRY
-from llm_client import call_course_llm, COURSE_MODEL, COURSE_BASE_URL
+from llm_client import (
+    call_course_llm,
+    call_gemini_api,
+    COURSE_MODEL,
+    COURSE_BASE_URL,
+    GEMINI_PRIMARY_MODEL,
+    GEMINI_KEY_NAME
+)
 
 CHEF_ECO_SYSTEM_PROMPT = """You are "Chef Eco", an expert, warm, and zero-waste culinary coach.
 Your mission is to help household cooks convert random on-hand ingredients and perishable fridge leftovers into delicious, cost-effective, and safe meals while minimizing domestic food waste.
@@ -131,10 +138,11 @@ with st.sidebar:
     api_key_input = ""
     course_key_input = ""
     if engine_choice == "Course API (gpt-6-luna @ aiki-labs)":
-        st.caption(f"Connected to course endpoint (`{COURSE_BASE_URL}`) using model `{COURSE_MODEL}`.")
+        st.caption(f"Connected to course endpoint (`{COURSE_BASE_URL}`) with model `{COURSE_MODEL}`. Features auto-failover to Google Gemini (`{GEMINI_PRIMARY_MODEL}`).")
         course_key_input = st.text_input("New Course API Key (optional):", value="", type="password", placeholder="Paste renewed key here if expired...")
     elif engine_choice == "Google Gemini API":
-        api_key_input = st.text_input("Gemini API Key:", type="password", placeholder="AIzaSy...")
+        st.caption(f"Direct Google Gemini inference powered by `{GEMINI_PRIMARY_MODEL}` with auto failover. Pre-configured with `{GEMINI_KEY_NAME}`.")
+        api_key_input = st.text_input("Custom Gemini API Key (optional):", type="password", placeholder="Leave blank to use pre-configured Gemini key...")
     elif engine_choice == "OpenAI API":
         api_key_input = st.text_input("OpenAI API Key:", type="password", placeholder="sk-...")
 
@@ -314,11 +322,9 @@ with tab_chat:
                             "👉 **Recommendation:** Safely discard or compost the questionable item immediately."
                         )
                     else:
-                        # Attempt live call to Course API if selected
+                        # Attempt live call to AI Engines
                         llm_success = False
-                        if engine_choice == "Course API (gpt-6-luna @ aiki-labs)":
-                            try:
-                                framed_system = f"""{CHEF_ECO_SYSTEM_PROMPT}
+                        framed_system = f"""{CHEF_ECO_SYSTEM_PROMPT}
 
 {rag_context_text}
 
@@ -329,16 +335,32 @@ with tab_chat:
 - Dietary Goal: {diet_choice}
 - Agent Calculated Nutrition: {json.dumps(tool_results.get('nutrition', {}))}
 """
-                                # Call course endpoint (capped well under the 800 token maximum)
+                        if engine_choice == "Course API (gpt-6-luna @ aiki-labs)":
+                            try:
+                                # Call course endpoint (with automatic Gemini live fallback if expired/rate-limited)
                                 final_response = call_course_llm(
                                     st.session_state.messages,
                                     system_prompt=framed_system,
-                                    max_tokens=300,
-                                    api_key=course_key_input
+                                    max_tokens=350,
+                                    api_key=course_key_input,
+                                    fallback_to_gemini=True
                                 )
                                 llm_success = True
                             except Exception as e:
-                                st.info(f"ℹ️ Course endpoint notice: {str(e)}. Using Smart Deterministic Recipe Engine.")
+                                st.info(f"ℹ️ Course & Gemini notice: {str(e)}. Using Smart Deterministic Recipe Engine.")
+
+                        elif engine_choice == "Google Gemini API":
+                            try:
+                                # Direct call to Gemini using pre-configured key or optional user override
+                                final_response = call_gemini_api(
+                                    st.session_state.messages,
+                                    system_prompt=framed_system,
+                                    max_tokens=350,
+                                    api_key=api_key_input
+                                )
+                                llm_success = True
+                            except Exception as e:
+                                st.info(f"ℹ️ Google Gemini notice: {str(e)}. Using Smart Deterministic Recipe Engine.")
 
                         if not llm_success:
                             # Build Synthesized Recipe Response incorporating RAG + Agent Tool Observations
