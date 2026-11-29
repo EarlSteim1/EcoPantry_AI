@@ -47,7 +47,7 @@ def get_openai_client(api_key: str = None):
 def call_gemini_api(
     messages: list,
     system_prompt: str = None,
-    max_tokens: int = 400,
+    max_tokens: int = 1500,
     api_key: str = None,
     model: str = None
 ) -> str:
@@ -73,7 +73,7 @@ def call_gemini_api(
     payload = {
         "contents": contents,
         "generationConfig": {
-            "maxOutputTokens": min(max_tokens, 1024),
+            "maxOutputTokens": min(max_tokens, 2048),
             "temperature": 0.7
         }
     }
@@ -115,7 +115,7 @@ def call_gemini_api(
 def call_course_llm(
     messages: list,
     system_prompt: str = None,
-    max_tokens: int = 400,
+    max_tokens: int = 1500,
     api_key: str = None,
     fallback_to_gemini: bool = True
 ) -> str:
@@ -144,7 +144,7 @@ def call_course_llm(
             response = client.chat.completions.create(
                 model=COURSE_MODEL,
                 messages=formatted_messages,
-                max_completion_tokens=min(max_tokens, 800),
+                max_completion_tokens=min(max_tokens, 750),
                 timeout=15.0
             )
             return response.choices[0].message.content
@@ -161,7 +161,7 @@ def call_course_llm(
         payload = {
             "model": COURSE_MODEL,
             "messages": formatted_messages,
-            "max_completion_tokens": min(max_tokens, 800)
+            "max_completion_tokens": min(max_tokens, 750)
         }
 
         try:

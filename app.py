@@ -339,7 +339,7 @@ with tab_chat:
                                 final_response = call_course_llm(
                                     st.session_state.messages,
                                     system_prompt=framed_system,
-                                    max_tokens=350,
+                                    max_tokens=1500,
                                     api_key=course_key_input,
                                     fallback_to_gemini=True
                                 )
@@ -353,7 +353,7 @@ with tab_chat:
                                 final_response = call_gemini_api(
                                     st.session_state.messages,
                                     system_prompt=framed_system,
-                                    max_tokens=350,
+                                    max_tokens=1500,
                                     api_key=api_key_input
                                 )
                                 llm_success = True
