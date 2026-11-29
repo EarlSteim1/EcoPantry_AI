@@ -129,8 +129,6 @@ with st.sidebar:
         [
             "Course API (gpt-6-luna @ aiki-labs)",
             "Smart Offline Engine (Zero-Key)",
-            "Google Gemini API",
-            "OpenAI API"
         ],
         index=0,
         help="Connects to the official course proxy (https://aiki-labs.up.railway.app/api/v1) with gpt-6-luna."
