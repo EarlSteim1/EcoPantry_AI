@@ -156,18 +156,22 @@
 > **Speaker:**  
 > "Now, let’s see EcoPantry AI in action live. We'll run through four quick scenarios:"
 
-### 🧪 Live Action 1: Setting Sidebar Controls & Recipe Generation
+### 🧪 Live Action 1: Setting Sidebar Controls & Zero-Waste Recipe Creation
 * **Action:** In the left sidebar:
-  1. Check off: `Cooking Oil`, `Garlic / Onion`, and `Rice / Pasta`.
-  2. In *Fridge Leftovers to Rescue*, make sure it says: `baby spinach, cooked pork loin, sweet corn`.
-  3. Ensure the *Max Time* slider is set to `20 mins`.
+  1. Check off: `Cooking Oil`, `Garlic / Onion`, `Rice / Pasta`, and `Soy Sauce`.
+  2. In *Fridge Leftovers to Rescue*, enter: `shredded rotisserie chicken, cooked rice, broccoli florets, scallions` (or keep default `baby spinach, cooked pork loin, sweet corn`).
+  3. Ensure the *Max Time* slider is set to `15 mins` and *Dietary Focus* to `High Protein`.
 * **Action:** In the chat input, type:  
-  `"What zero-waste dinner can I make with my listed ingredients, and what are the macros?"`
+  `"Create a fast zero-waste dinner with my ingredients, and show me the nutrition breakdown and storage safety."`
 * **Press Enter.**
 > **Speaker:** *(While rendering)*  
-> "Notice how our dual-input architecture works: Chef Eco pulls the checked staples and leftovers from the sidebar, queries the USDA scrap codex via RAG, and triggers our `calculate_nutrition` agent tool. 
+> "Notice how our dual-input architecture works: Chef Eco pulls the checked staples and leftovers from the sidebar, queries the USDA FoodKeeper guidelines via RAG, and triggers our `calculate_nutrition` and `calculate_carbon_and_savings` agent tools.
 > 
-> You can open the **Agent Reasoning & Tool Calls** expander to see the ReAct loop: it calculated 420 calories and 32 grams of protein. At the bottom, it provides an eco-tip on freezing sweet corn liquid for vegetable stock, and our live sustainability scorecard updates on the left."
+> You can open the **Agent Reasoning & Tool Calls** expander to see the ReAct loop: it calculated ~615 calories and 34 grams of protein, and projected 0.95 kg of avoided CO₂.
+> 
+> Look at the freshly rendered recipe card: it strictly respects our 15-minute time limit, separates assumed staples from our real leftovers, provides an Eco-Tip on utilizing broccoli stalks for zero waste, and our live sustainability scorecard updates on the left.
+>
+> *(Self-Healing Architecture Note)*: If our primary course endpoint is unavailable or expired, notice that our system gracefully routes to Google Gemini without interruption, guaranteeing a complete recipe card every time."
 
 ### 🧪 Live Action 2: Culinary Chemistry Substitution
 * **Action:** Click the quick prompt: **🔄 Swap Missing Items** or type:  
