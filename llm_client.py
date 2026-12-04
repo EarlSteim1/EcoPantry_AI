@@ -11,14 +11,14 @@ import requests
 # ==========================================
 # 1. Course Endpoint Configuration
 # ==========================================
-COURSE_API_KEY = "sk-cal-4ab4d3034d58994974f50c4a19ff8ce240a2a4d538af5868"
+COURSE_API_KEY = " " 
 COURSE_BASE_URL = "https://aiki-labs.up.railway.app/api/v1"
 COURSE_MODEL = "gpt-6-luna"
 
 # ==========================================
 # 2. Google Gemini API Configuration (Substitute)
 # ==========================================
-GEMINI_API_KEY = "AQ.Ab8RN6Kc9wO-bmcIyzW3PzsaSGqWq0rGFFcecZjniUa9HtCy_A"
+GEMINI_API_KEY = " "
 GEMINI_KEY_NAME = "Gemini API Key 2"
 GEMINI_PROJECT_NAME = "projects/782436405914"
 GEMINI_PROJECT_NUMBER = "782436405914"
